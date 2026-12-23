@@ -125,9 +125,8 @@ footer { border-top: 1px solid var(--rule); flex-wrap: wrap; }
 .lab button:disabled { opacity: .48; cursor: default; }
 .lab ol { list-style: decimal inside; font-size: .9rem; }
 @media (max-width: 44rem) {
-	.intro { grid-template-columns: 1fr; position: relative; }
-	.intro .eyebrow { min-height: 3.75rem; padding-right: 4rem; }
-	.portrait { position: absolute; top: .85rem; right: 1.25rem; width: 3.15rem; }
+	.intro { grid-template-columns: 1fr; }
+	.portrait { order: -1; width: 7rem; }
 	.spread, .customers, .state { grid-template-columns: 1fr; }
 	.state dd + dt { margin-top: .5rem; }
 	.spread > div, .spread > :last-child { grid-column: auto; }
