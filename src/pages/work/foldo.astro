@@ -1,0 +1,73 @@
+---
+export const prerender = true
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout title="Building Foldo — engineering notes | Flavius Neacsu" description="Work-in-progress engineering notes on Foldo, a document toolkit I'm building: repository structure, a typed tool registry and where documents should be processed.">
+	<article class="story">
+		<a href="/#work">← Selected work</a>
+		<p class="eyebrow">Foldo · Independent project · In development</p>
+		<h1>Building Foldo.</h1>
+		<p class="lead">Exploring the engineering behind a simpler way to work with documents.</p>
+		<p class="status-note">Foldo is in development. No document tool is available yet, so this page covers decisions, not results.</p>
+
+		<h2>The problem</h2>
+		<p>Working with documents often means navigating multiple tools to complete a simple task. I'm building Foldo to bring common document operations into one coherent experience.</p>
+		<p>The first scope is everyday PDF work: merging, splitting, rotating and converting between PDFs and images. Other formats and reusable workflows could come later, but only after the basic operations are reliable. I also want people to understand what happens to their files, including whether a file leaves their device.</p>
+
+		<h2>The engineering challenge</h2>
+		<p>Most of the hard parts are still ahead: processing, file lifecycle and how the interface behaves with large or broken files. So far, two decisions shape everything that comes next.</p>
+
+		<h3>One repository, shared code only when it’s earned</h3>
+		<p>Foldo is a pnpm and Turborepo monorepo. The web app lives under <code>apps/</code>. UI components, design tokens and TypeScript configuration live in their own packages under <code>packages/</code>. I chose this over a single app because document logic and future backend services are likely to be shared. I also chose it over several repositories because, working alone, coordinating changes across repos would cost more than it gives.</p>
+		<p>There are costs: workspace boundaries and CI need care, and a non-JavaScript service would need its own tooling. I set one rule: a package is extracted when real reuse justifies it. That’s why there is no document-processing package yet. There is no processing code to share.</p>
+		<figure class="flow tree">
+			<figcaption>Repository today · main branch</figcaption>
+			<pre>{`apps/
+  web/                  the web application
+packages/
+  ui/                   shared React components
+  design-system/        tokens: color, type, layout, motion
+  typescript-config/    shared compiler settings
+docs/
+  adr/                  architecture decision records`}</pre>
+			<p>Not created yet: services/ and a shared document-processing package.</p>
+		</figure>
+
+		<h3>A tool exists in one place</h3>
+		<p>Each tool is described once, in a typed registry: its category, access tier, processing mode and status. Pages and navigation should read from that list rather than repeat it. Today the registry holds six tools, all marked <code>planned</code>. It isn’t connected to the navigation yet.</p>
+		<p>The trade-off is rigidity. Every tool has to fit the same shape, and a tool that doesn’t will force a change to the type, not a local workaround. What I get in return: the registry only exposes tools marked <code>available</code>, so a planned tool can’t show up as if it worked.</p>
+
+		<h2>First engineering note: Where should a document be processed?</h2>
+		<p>Every operation has to run somewhere. The answer affects privacy, cost and which devices can use the tool.</p>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th scope="col">Client-side processing</th><th scope="col">Server-side processing</th></tr></thead>
+				<tbody>
+					<tr><td>Can avoid uploading the file when the whole operation runs locally.</td><td>Can use server tools, dependencies and processing resources.</td></tr>
+					<tr><td>Reduces infrastructure for compatible operations.</td><td>Can handle operations beyond what a browser can practically do.</td></tr>
+					<tr><td>Depends on the device’s memory, CPU and compatibility.</td><td>Requires control over costs, uploads, isolation and data retention.</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>My default is local: process in the browser whenever it’s feasible, and never upload a document silently when local processing fails. The registry records that choice per tool. Merge PDF is marked <code>local</code>. Compress PDF is marked <code>hybrid</code>, which for now is a label for an open question, not a pipeline that exists.</p>
+		<p>Merging is the first real test. Combining PDFs looks like a good fit for the browser, but I haven’t measured it. Before I commit, I want to know:</p>
+		<ul>
+			<li>Does a merge finish on an average laptop or phone, with files the size people actually use?</li>
+			<li>Can the PDF library load on demand and run in a Web Worker, so the interface stays responsive?</li>
+			<li>What does the user see when a file is malformed, encrypted or too large for the device?</li>
+		</ul>
+		<p>If an operation ever needs a server, the open questions get harder: upload limits, isolated workers, retention and deletion. I’ve written those down as requirements. None of them is a control that exists today.</p>
+
+		<h2>Current state</h2>
+		<dl class="state">
+			<dt>Built</dt>
+			<dd>The monorepo, shared UI and design-token packages, the typed tool registry, and CI that runs Biome, type checks, Vitest and Playwright.</dd>
+			<dt>Currently exploring</dt>
+			<dd>Moving the web app from Next.js to TanStack Start, served by Nitro. The work is on a branch and isn’t merged.</dd>
+			<dt>Next</dt>
+			<dd>Merge PDF end to end in the browser: select, reorder, merge and download, with tests that check the page count and order of the output.</dd>
+		</dl>
+
+		<p class="links"><a href="https://github.com/kete102/foldo">Follow the repository on GitHub ↗</a></p>
+	</article>
+</Layout>

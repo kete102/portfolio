@@ -66,6 +66,16 @@ a:hover { text-decoration: underline; text-underline-offset: .25em; }
 	.spread + .spread > .project-print { grid-column: 2 / 7; grid-row: 1; }
 }
 .spread h3 { font: 2.25rem/1.15 Georgia,serif; margin-block: .3rem; }
+.spread.wip { border-top: 1px solid var(--rule); align-items: start; }
+.spread.wip h3 { font-size: 1.75rem; }
+.spread.wip .stack { margin-top: .6rem; }
+.foldo-mark { display: grid; place-items: center; padding: clamp(2rem, 4vw, 3rem) 1.5rem; background: #fff8f5; border-radius: .65rem; box-shadow: .45rem .55rem 0 var(--wash); }
+.foldo-mark:hover { box-shadow: .45rem .55rem 0 var(--rule); }
+.foldo-mark img { width: min(100%, 12rem); height: auto; }
+@media (min-width: 44.01rem) {
+	.spread.wip > div { grid-column: 1 / 8; grid-row: 1; }
+	.spread.wip > .foldo-mark { grid-column: 9 / -1; grid-row: 1; margin-top: 2.25rem; }
+}
 .links, .lab-actions, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .spread p + a, .links { display: inline-flex; margin-top: .6rem; }
 .project-print {
@@ -93,6 +103,19 @@ footer { border-top: 1px solid var(--rule); flex-wrap: wrap; }
 .story img { height: auto; }
 .story figcaption { margin-top: .4rem; }
 .story pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: var(--wash); }
+.story h3 { font: 600 1.15rem/1.4 system-ui, sans-serif; margin-top: 1.4rem; }
+.story code { font: .9em ui-monospace, monospace; }
+.story ul { list-style: disc; padding-left: 1.25rem; }
+.story li + li { margin-top: .35rem; }
+.status-note { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--muted); }
+.tree pre { background: none; padding: 0; margin-block: .6rem; font-size: .82rem; white-space: pre; overflow-x: auto; }
+.table-wrap { overflow-x: auto; }
+.story table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.5; }
+.story th, .story td { text-align: left; vertical-align: top; padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--rule); width: 50%; }
+.story th { font: 600 .72rem ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.state { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.5rem; }
+.state dt { font: 600 .72rem/1.65rem ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.state dd { margin: 0; }
 .lab h2 { margin-top: 0; }
 .lab p, .lab-actions { margin-block: .7rem; }
 .lab h3 { font-weight: 650; }
@@ -105,7 +128,8 @@ footer { border-top: 1px solid var(--rule); flex-wrap: wrap; }
 	.intro { grid-template-columns: 1fr; position: relative; }
 	.intro .eyebrow { min-height: 3.75rem; padding-right: 4rem; }
 	.portrait { position: absolute; top: .85rem; right: 1.25rem; width: 3.15rem; }
-	.spread, .customers { grid-template-columns: 1fr; }
+	.spread, .customers, .state { grid-template-columns: 1fr; }
+	.state dd + dt { margin-top: .5rem; }
 	.spread > div, .spread > :last-child { grid-column: auto; }
 	.intro nav, footer nav { gap: .75rem; }
 }
