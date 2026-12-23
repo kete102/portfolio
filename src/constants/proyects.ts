@@ -78,9 +78,17 @@ export type Tag = (typeof TAGS)['ASTRO']
 
 export const PROYECTS = [
 	{
+		title: 'Maayan — E-commerce platform',
+		description:
+			'Live e-commerce platform built with Next.js, TypeScript, PostgreSQL, Stripe, and Redis. Features transactional inventory reservations, payment webhooks, idempotency, rate limiting, and background reconciliation jobs.',
+		link: 'https://maayan.shop',
+		image: '#',
+		techStack: [TAGS.TYPESCRIPT]
+	},
+	{
 		title: 'Kanban Board App',
 		description:
-			'Aplicación fullstack para organizar tareas de manera visual y eficiente.',
+			'Full-stack application for organizing tasks visually and efficiently.',
 		link: 'https://github.com/kete102/kanban-board',
 		image: '#',
 		techStack: [
@@ -94,7 +102,7 @@ export const PROYECTS = [
 	{
 		title: 'Movies App',
 		description:
-			'Aplicación web para explorar y gestionar información de películas, desarrollada con React, TypeScript y TailwindCSS. Consume datos desde una API externa.',
+			'Web application for exploring and managing movie information, built with React, TypeScript, and Tailwind CSS. Fetches data from an external API.',
 		link: 'https://github.com/kete102/movies-app',
 		image: '#', // Replace with an image URL or path to a project screenshot
 		techStack: [
@@ -107,7 +115,8 @@ export const PROYECTS = [
 	},
 	{
 		title: 'FIFO Tasks',
-		description: `Herramienta para gestionar procesos y tareas siguiendo el principio "First In, First Out.`,
+		description:
+			'A tool for managing processes and tasks using the "First In, First Out" principle.',
 		link: 'https://github.com/kete102/FIFO-prueba-tecnica',
 		image: '#',
 		techStack: [TAGS.REACT, TAGS.TAILWINDCSS, TAGS.FIREBASE]
@@ -115,7 +124,7 @@ export const PROYECTS = [
 	{
 		title: 'Cat facts',
 		description:
-			'Este proyecto obtiene un hecho aleatorio sobre gatos y genera una imagen personalizada de un gato basada en las primeras tres palabras del hecho. La imagen generada del gato se personaliza con las palabras extraídas del hecho.',
+			'Fetches a random cat fact and generates a custom cat image using the first three words of the fact.',
 		link: 'https://github.com/kete102/Cat-Facts-with-Image',
 		image: '#',
 		techStack: [TAGS.REACT, TAGS.TYPESCRIPT]
@@ -123,7 +132,7 @@ export const PROYECTS = [
 	{
 		title: 'My dotfiles',
 		description:
-			'Repositorio con mis configuraciones personalizadas para Neovim, tmux, WezTerm y bashrc, diseñadas para maximizar la productividad.',
+			'My personal configuration files for Neovim, tmux, WezTerm, and Bash, designed to improve productivity.',
 		link: 'https://github.com/kete102/dotFiles',
 		image: '#',
 		techStack: [TAGS.NEOVIM, TAGS.TMUX, TAGS.WEZTERM]

@@ -7,16 +7,22 @@ import { Image } from 'astro:assets'
 import fotoPortada from '@/assets/foto.jpeg'
 ---
 
+<div
+	class='mb-3 flex items-center gap-x-4 text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400'
+	aria-label='Detalle inspirado en Neovim'
+>
+	<span class='rounded bg-violet-700 px-2 py-1 text-white'>NORMAL</span>
+	<span>~/portfolio</span>
+	<span class='ml-auto hidden sm:inline'>TypeScript</span>
+</div>
 <div class='inline-flex items-center md:gap-x-6'>
-	<h1
-		class='my-1 inline-flex items-center gap-x-2 text-pretty text-4xl font-bold'
-	>
+	<h1 class='my-1 inline-flex items-center gap-x-2 text-pretty text-4xl font-bold'>
 		Flavius Catalin Neacsu
 	</h1>
 	<Image
 		src={fotoPortada}
 		alt='flavius photo'
-		class='h-20 w-20 rounded-full object-cover'
+		class='h-20 w-20 rounded-full object-cover ring-2 ring-violet-500/60 ring-offset-2 ring-offset-white dark:ring-offset-zinc-950'
 	/>
 </div>
 <a
@@ -25,12 +31,12 @@ import fotoPortada from '@/assets/foto.jpeg'
 	target='_blank'
 	rel='noopener'
 >
-	<Badge>Disponible para trabajar</Badge>
+	<Badge>Software Engineer · Madrid, Spain</Badge>
 </a>
 <h2 class='my-4 text-pretty text-xl font-normal opacity-80'>
-	<span class='font-medium text-violet-700'>Desarrollador Web</span> Disfruto creando
-	aplicaciones funcionales, eficientes y atractivas. Me apasiona la programación
-	y aprender cosas nuevas.
+	<span class='font-medium text-violet-700'>Software engineer</span> with
+	experience in frontend architecture and end-to-end product development. I
+	build applications that solve real needs, from the interface to the APIs.
 </h2>
 <ul class='flex items-center gap-x-2 md:gap-x-4'>
 	<li>

@@ -1,0 +1,29 @@
+---
+export const prerender = true
+import Layout from '@/layouts/Layout.astro'
+import Flow from '@/components/Flow.astro'
+---
+<Layout title="From prototype to production — Axpo Hub | Flavius Neacsu" description="My work on Axpo Hub: frontend architecture, a Django-to-React migration, and end-to-end delivery of search, knowledge and AI chat features.">
+	<article class="story">
+		<a href="/#work">← Selected work</a>
+		<p class="eyebrow">Axpo Hub · Frontend engineering</p>
+		<h1>From prototype to production.</h1>
+		<p class="lead">Axpo Hub started as a Django prototype. In a team of three, I helped turn it into a production platform and took responsibility for how we built its frontend.</p>
+		<figure>
+			<img src="/axpo-hub.jpeg" width="3550" height="2158" alt="Axpo Hub’s “How can we help you?” search field above four entry points for orders, the request catalog, the knowledge base, and apps" />
+			<figcaption>The Axpo Hub homepage. Employees can search directly or browse by task. <a href="/axpo-hub.jpeg">View full-size screenshot</a>.</figcaption>
+		</figure>
+		<h2>Where I fit</h2>
+		<p>I joined Axpo Iberia in March 2025 as an intern, became a frontend developer in September, and moved into my current software engineering role in March 2026. We replaced the Django templates with a React and TypeScript application and kept Django behind the APIs.</p>
+		<h2>What belongs to a feature?</h2>
+		<p>I organized the frontend by feature and guided the adoption of TanStack Query for data fetched from the API. Catalog search is a useful example: how to interpret a search result belongs to the catalog, while the input used to type a query can be shared. Sharing both would make a change to the catalog someone else’s problem.</p>
+		<Flow caption="Catalog search · conceptual example, not an internal architecture diagram" steps={['Type a query', 'Fetch matching entries', 'Show catalog results']} />
+		<h2>Beyond the frontend</h2>
+		<p>I built three features end to end: global catalog search, a knowledge base integrated with Confluence, and AI-powered chat. My work covered both the React interfaces and the Python/Django APIs behind them. I also implemented frontend authorization in our Keycloak-backed authentication system.</p>
+		<h2>What we could trust in production</h2>
+		<p>I established frontend testing with Vitest and Playwright. Jira-integrated service requests were one place where a browser test earned its cost: testing the form in isolation doesn’t tell you whether the person submitting it sees a confirmation. Alongside feature delivery, I contributed to cross-stack code reviews and deployments with Docker, AWS, and Argo CD.</p>
+		<h2>What I’d do earlier</h2>
+		<p>I’d compare two real features before extracting their shared pieces. A search box and a knowledge-base lookup can look alike without needing the same rules for fetching or displaying results.</p>
+		<a href="/work/maayan">Next: a checkout for the unhappy path →</a>
+	</article>
+</Layout>

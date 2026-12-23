@@ -1,0 +1,30 @@
+---
+export const prerender = true
+import Layout from '@/layouts/Layout.astro'
+import CheckoutLab from '@/components/CheckoutLab.astro'
+---
+<Layout title="Designing a checkout for the unhappy path — Maayan | Flavius Neacsu" description="A limited-inventory storefront, a checkout state diagram and a hands-on experiment with reservations, expiration and duplicate payments.">
+	<article class="story">
+		<a href="/#work">← Selected work</a>
+		<p class="eyebrow">Maayan · Independent ecommerce project</p>
+		<h1>Designing a checkout for the unhappy path.</h1>
+		<p class="lead">Putting the last item in a cart is easy. Deciding when it stops being available to someone else is the interesting part.</p>
+		<p>I built the Next.js storefront and its checkout, from the product page to payment handling and background reconciliation. With limited stock, a customer should not have to pay just to find out someone else got there first.</p>
+		<figure><img src="/maayan-storefront.webp" width="1000" height="703" alt="Maayan’s Origen collection on the live storefront" /><figcaption>Origen, on the <a href="https://maayan.shop">Maayan storefront ↗</a>.</figcaption></figure>
+		<h2>Reserve before charging</h2>
+		<p>I use a PostgreSQL transaction to reserve stock before checkout. A reservation ties up an item someone may never buy, but a second checkout can’t take the same unit while it’s held. Adding something to a cart alone doesn’t reserve it.</p>
+		<figure class="flow"><figcaption>One unit · simplified lifecycle</figcaption><ol><li>Available</li><li>Reserved</li><li>Paid</li></ol><p>Confirmed unpaid expiry: reserved → available. Duplicate payment: paid → paid.</p></figure>
+		<CheckoutLab />
+		<h2>A receipt isn’t a second sale</h2>
+		<p>A customer returning from Stripe isn’t proof of payment. The webhook checks the payment and applies the order and stock changes together. Retrying the same event should return the same result, without consuming another item.</p>
+		<p>In my local webhook integration test, the first delivery fails temporarily. The retry succeeds, then the same event arrives again. The fixture starts with two units; after both successful responses this assertion still has to pass:</p>
+		<pre><code>{`expect(
+    db(\`SELECT stock FROM public.products WHERE id = '\${productId}'::uuid;\`)
+).toBe("1");`}</code></pre>
+		<h2>Work that outlives the request</h2>
+		<p>I separated the Railway web service from one-shot workers so a reconciliation run doesn’t depend on a shopper keeping a page open. The worker checks unresolved sessions with Stripe. If the result is uncertain it keeps the reservation; guessing would free inventory sooner but could leave a paid order without stock.</p>
+		<h2>What I’d test earlier</h2>
+		<p>I’d put the duplicate-delivery test next to the first successful payment test. Both answer the same question: after Stripe reports success, how many items actually left inventory?</p>
+		<a href="https://maayan.shop">Visit maayan.shop ↗</a>
+	</article>
+</Layout>

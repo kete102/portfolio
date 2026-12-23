@@ -1,0 +1,40 @@
+<section id="lab" class="lab" aria-labelledby="lab-title">
+	<h2 id="lab-title">Checkout under pressure</h2>
+	<p>Interactive simulation of a simplified checkout flow. No real payments.</p>
+	<p>One item. Two customers. Start both checkouts, then decide what happens to the reservation.</p>
+	<noscript>A reserves the last item and B cannot buy it. If A’s checkout expires unpaid, B can try again. Once paid, a repeated notification changes nothing. Enable JavaScript to try it.</noscript>
+	<div id="controls" hidden>
+		<p class="stock">Stock available: <strong id="stock">1</strong></p>
+		<div class="customers">{(['A','B'] as const).map(id => <div><h3>Customer {id}</h3><p>Order: <output id={`order-${id}`}>Not started</output></p><button data-action={id} aria-label={`Start checkout for customer ${id}`}>Start checkout</button></div>)}</div>
+		<div class="lab-actions"><button data-action="pay">Confirm payment</button><button data-action="duplicate">Test duplicate payment</button><button data-action="expire">Expire reservation</button><button data-action="reset">Reset</button></div>
+		<h3>Event log</h3><p role="status" id="latest">No events yet.</p><ol id="events" aria-label="Previous events"></ol>
+	</div>
+	<p class="meta">Clicks stand in for competing requests. Expire means the payment provider confirmed an unpaid expiry. An uncertain or late payment needs reconciliation and is outside this model.</p>
+</section>
+<script>
+	import { initial, available, transition, type Action } from '../lib/checkout'
+	const controls = document.querySelector<HTMLElement>('#controls')!
+	const buttons = controls.querySelectorAll<HTMLButtonElement>('button[data-action]')
+	let state = initial()
+	function render() {
+		controls.querySelector('#stock')!.textContent = available(state) ? '1' : '0'
+		for (const id of ['A','B'] as const) controls.querySelector(`#order-${id}`)!.textContent = state.orders[id]
+		for (const button of buttons) {
+			const action = button.dataset.action as Action
+			button.disabled = transition(state, action) === state || (action === 'reset' && !state.log.length)
+		}
+		controls.querySelector('#latest')!.textContent = state.log.at(-1) ?? 'No events yet.'
+		const previous = state.log.slice(0,-1).map(text => {
+			const item = document.createElement('li')
+			item.textContent = text
+			return item
+		})
+		controls.querySelector('#events')!.replaceChildren(...previous)
+	}
+	for (const button of buttons) button.addEventListener('click', () => {
+		state = transition(state, button.dataset.action as Action)
+		render()
+	})
+	render()
+	controls.hidden = false
+</script>
