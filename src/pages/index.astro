@@ -1,34 +1,50 @@
 ---
+export const prerender = true
 import Layout from '@/layouts/Layout.astro'
-import Section from '@/components/Section.astro'
-import UserIcon from '@/components/icons/UserIcons.astro'
-import Proyectos from '@/components/sections/Proyects.astro'
-import Hero from '@/components/sections/Hero.astro'
-import About from '@/components/sections/About.astro'
+import { Image } from 'astro:assets'
+import portrait from '@/assets/foto.jpeg'
 ---
-
-<Layout
-	title='Flavius Catalin Neacsu - Desarrollador y Programador Web'
-	description='Entusiasta de la programcion y el desarrollo web.'
->
-	<main class='mx-auto w-full max-w-md p-2 md:max-w-full'>
-		<Section classname='mt-8 px-2 md:px-4'>
-			<Hero />
-		</Section>
-		<Section
-			id='proyectos'
-			classname='mt-16 p-2 md:px-4'
-		>
-			<Proyectos />
-		</Section>
-		<Section
-			id='sobre-mi'
-			classname='mt-20 p-2 md:px-4'
-		>
-			<h2 class='inline-flex items-center gap-2 text-2xl font-bold'>
-				<UserIcon class='size-8' />Sobre mí
-			</h2>
-			<About />
-		</Section>
-	</main>
+<Layout title="Flavius Catalin Neacsu — Software Engineer" description="Frontend and full-stack engineering in practice: a service platform at Axpo and a checkout built for limited inventory at Maayan.">
+	<section class="intro">
+		<div class="intro-copy">
+		<p class="eyebrow">Software engineer</p>
+		<h1>Flavius Catalin Neacsu<span>.</span></h1>
+		<p class="lead">I build the interfaces people work in and the systems behind them.</p>
+		<p class="location">Based in Spain</p>
+		<nav aria-label="Resume and profiles"><a class="contact" href="/resume.pdf">View resume ↗</a><a href="https://github.com/kete102">GitHub</a><a href="https://www.linkedin.com/in/flaviuscatalinneacsu/">LinkedIn</a></nav>
+		</div>
+		<Image class="portrait" src={portrait} width={384} alt="Flavius Catalin Neacsu" />
+	</section>
+	<section id="work" aria-labelledby="selected">
+		<h2 id="selected" class="section-title">Selected work</h2>
+		<div class="spread">
+			<div><p class="eyebrow">Professional experience · Axpo Iberia</p>
+				<h3>Axpo Hub</h3><p>Our team took an internal IT platform from Django templates to React. I defined the frontend architecture and built catalog search, a knowledge base, and AI chat across React and Django.</p>
+				<a class="project-link" href="/work/axpo">Read the case study →</a>
+			</div>
+			<a class="project-print" href="/work/axpo" aria-label="Explore the Axpo Hub case study">
+				<img src="/axpo-hub.jpeg" width="3550" height="2158" alt="Axpo Hub homepage with global search above the service catalog, knowledge base, orders, and apps" />
+			</a>
+		</div>
+		<div class="spread">
+			<div><p class="eyebrow">Independent project</p><h3>Maayan</h3>
+				<p>Two customers, one item left. Which one gets it? I built both the storefront and the checkout that decides.</p>
+				<div class="links"><a class="project-link" href="/work/maayan">Read the case study →</a><a href="/work/maayan#lab">Try the checkout</a><a href="https://maayan.shop">Visit maayan.shop ↗</a></div>
+			</div>
+			<a class="project-print" href="/work/maayan" aria-label="Explore the Maayan case study">
+				<img src="/maayan-storefront.webp" alt="Maayan’s Origen storefront, with waves breaking over rocks" width="1000" height="703" />
+			</a>
+		</div>
+		<div class="spread wip">
+			<div><p class="eyebrow">Independent project · In development</p><h3>Foldo</h3>
+				<p>I'm building a document toolkit for everyday PDF workflows. I'm exploring how to make file processing reliable and keep the interface simple, even when the operations behind it are complex.</p>
+				<p class="stack">Document processing · Product architecture · Developer experience</p>
+				<a class="project-link" href="/work/foldo">Follow the development →</a>
+			</div>
+			<a class="foldo-mark" href="/work/foldo" aria-label="Read the Foldo engineering notes">
+				<img src="/foldo/logo.svg" width="355" height="104" alt="Foldo logo" />
+			</a>
+		</div>
+	</section>
+	<section class="personal"><h2>A little about me</h2><p>I'm a software engineer working primarily with React and TypeScript, with experience across the backend, too. At Axpo, I work on tools that support internal workflows. Outside work, I've been building Maayan, an independent ecommerce platform, and I'm currently developing Foldo, a toolkit for everyday document workflows. In between, I tinker with <a href="https://github.com/kete102/dotFiles">my Neovim setup</a>.</p></section>
 </Layout>
